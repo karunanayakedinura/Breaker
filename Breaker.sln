@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Breaker", "Breaker\Breaker.vcxproj", "{066A967D-D3FE-4437-A125-0F45DE672E97}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{066A967D-D3FE-4437-A125-0F45DE672E97}.Debug|x64.ActiveCfg = Debug|x64
+		{066A967D-D3FE-4437-A125-0F45DE672E97}.Debug|x64.Build.0 = Debug|x64
+		{066A967D-D3FE-4437-A125-0F45DE672E97}.Release|x64.ActiveCfg = Release|x64
+		{066A967D-D3FE-4437-A125-0F45DE672E97}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7462D40F-D50E-4194-A6C5-43C907C6C5B4}
+	EndGlobalSection
+EndGlobal
