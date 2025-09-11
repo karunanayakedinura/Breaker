@@ -5,8 +5,9 @@
 
 Player::Player()
 {
-	shape = sf::CircleShape(100.f);
-	shape.setFillColor(sf::Color::Red);
+	shape = sf::CircleShape(20.f);
+	shape.setFillColor(sf::Color::Green);
+	shape.setPosition({ 225.f,410.f });
 }
 
 void Player::Render(sf::RenderWindow& window)
