@@ -1,78 +1,46 @@
 #include "BadGuy.h"
-
-#include <iostream>
+#include <SFML/Window/Keyboard.hpp>
 
 BadGuy::BadGuy()
 {
-	shape1 = sf::RectangleShape({125.5, 30});
-	shape1.setFillColor(sf::Color::Green);
-	shape1.setPosition({ 0.f,0.f });
+    float brickWidth = 125.5f;
+    float brickHeight = 30.f;
 
-	shape2 = sf::RectangleShape({ 125.5, 30 });
-	shape2.setFillColor(sf::Color::Red);
-	shape2.setPosition({ 125.f,0.f });
+    sf::Color colors[] = {
+        sf::Color::Green, sf::Color::Red, sf::Color::Yellow, sf::Color::Blue,
+        sf::Color::White, sf::Color::Cyan, sf::Color::Magenta, sf::Color::Green,
+        sf::Color::Red, sf::Color::Yellow, sf::Color::Blue, sf::Color::Cyan
+    };
 
-	shape3 = sf::RectangleShape({ 125.5, 30 });
-	shape3.setFillColor(sf::Color::Yellow);
-	shape3.setPosition({ 250.f,0.f });
+    for (int i = 0; i < 12; i++) {
+        sf::RectangleShape brick({ brickWidth, brickHeight });
+        brick.setFillColor(colors[i]);
+        brick.setPosition({ (i % 4) * brickWidth, (i / 4) * brickHeight });
+        bricks.push_back(brick);
+    }
 
-	shape4 = sf::RectangleShape({ 125.5, 30 });
-	shape4.setFillColor(sf::Color::Blue);
-	shape4.setPosition({ 375.f,0.f });
+    paddle = sf::RectangleShape({ 75.f, 15.f });
+    paddle.setFillColor(sf::Color::Red);
+    paddle.setPosition({ 210.f, 450.f });
+}
 
-	shape5 = sf::RectangleShape({ 125.5, 30 });
-	shape5.setFillColor(sf::Color::White);
-	shape5.setPosition({ 0.f,30.f });
+void BadGuy::Update(float deltaTime, sf::RenderWindow& window)
+{
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+        paddle.move({ -speed * deltaTime, 0.f });
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+        paddle.move({ speed * deltaTime, 0.f });
 
-	shape6 = sf::RectangleShape({ 125.5, 30 });
-	shape6.setFillColor(sf::Color::Cyan);
-	shape6.setPosition({ 125.f,30.f });
-
-	shape7 = sf::RectangleShape({ 125.5, 30 });
-	shape7.setFillColor(sf::Color::Magenta);
-	shape7.setPosition({ 250.f,30.f });
-
-	shape8 = sf::RectangleShape({ 125.5, 30 });
-	shape8.setFillColor(sf::Color::Green);
-	shape8.setPosition({ 375.f,30.f });
-
-	shape9 = sf::RectangleShape({ 125.5, 30 });
-	shape9.setFillColor(sf::Color::Red);
-	shape9.setPosition({ 0.f,60.f });
-
-	shape10 = sf::RectangleShape({ 125.5, 30 });
-	shape10.setFillColor(sf::Color::Yellow);
-	shape10.setPosition({ 125.f,60.f });
-
-	shape11 = sf::RectangleShape({ 125.5, 30 });
-	shape11.setFillColor(sf::Color::Blue);
-	shape11.setPosition({ 250.f,60.f });
-
-	shape12 = sf::RectangleShape({ 125.5, 30 });
-	shape12.setFillColor(sf::Color::Cyan);
-	shape12.setPosition({ 375.f,60.f });
-
-	shape13 = sf::RectangleShape({ 75, 15 });
-	shape13.setFillColor(sf::Color::Red);
-	shape13.setPosition({ 210.f,450.f });
-
-	
+    if (paddle.getPosition().x < 0)
+        paddle.setPosition({ 0.f, paddle.getPosition().y });
+    if (paddle.getPosition().x + paddle.getSize().x > window.getSize().x)
+        paddle.setPosition({ static_cast<float>(window.getSize().x) - paddle.getSize().x, paddle.getPosition().y });
 }
 
 void BadGuy::Render(sf::RenderWindow& window)
 {
-	std::cout << "Render BadGuy\n";
-	window.draw(shape1);
-	window.draw(shape2);
-	window.draw(shape3);
-	window.draw(shape4);
-	window.draw(shape5);
-	window.draw(shape6);
-	window.draw(shape7);
-	window.draw(shape8);
-	window.draw(shape9);
-	window.draw(shape10);
-	window.draw(shape11);
-	window.draw(shape12);
-	window.draw(shape13);
+    for (auto& brick : bricks)
+        window.draw(brick);
+    window.draw(paddle);
 }
+

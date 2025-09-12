@@ -1,43 +1,40 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
+#include <memory>
 
-#include "BadGuy.h"
 #include "Character.h"
+#include "BadGuy.h"
 #include "Player.h"
 
 int main()
 {
+    sf::RenderWindow window(sf::VideoMode(500, 500), "Breaker");
 
-    sf::RenderWindow window(sf::VideoMode({500, 500}), "Breaker");
-    std::vector<Character*> characters;
+    std::vector<std::unique_ptr<Character>> characters;
+    characters.push_back(std::make_unique<Player>());
+    characters.push_back(std::make_unique<BadGuy>());
 
-    characters.push_back(new Player());
-    characters.push_back(new BadGuy());
+    sf::Clock clock;
 
-    while (window.isOpen()) // During each frame
+    while (window.isOpen())
     {
-        // Manage Inputs
-        while (const std::optional event = window.pollEvent())
+        sf::Event event;
+        while (window.pollEvent(event))
         {
-            if (event->is<sf::Event::Closed>())
+            if (event.type == sf::Event::Type::Closed) // SFML 3.0
                 window.close();
         }
 
-        // Game Updates
-        //......
+        float deltaTime = clock.restart().asSeconds();
 
-        // Render
+        for (auto& character : characters)
+            character->Update(deltaTime, window);
+
         window.clear();
-
-        for (Character* character : characters)
-        	character->Render(window);
-
+        for (auto& character : characters)
+            character->Render(window);
         window.display();
     }
-
-    // Shutdown
-    for (const Character* character : characters)
-            delete character;
-
-    characters.clear();
 }
+
+

@@ -1,16 +1,16 @@
 #pragma once
-#include <SFML/Graphics/CircleShape.hpp>
-#include <SFML/Graphics/RenderWindow.hpp>
 #include "Character.h"
-
+#include <SFML/Graphics.hpp>
 
 class Player : public Character
 {
 public:
-	Player();
-	void Render(sf::RenderWindow& window) override;
+    Player();
+
+    void Update(float deltaTime, sf::RenderWindow& window) override;
+    void Render(sf::RenderWindow& window) override;
 
 private:
-	sf::CircleShape shape;
+    sf::CircleShape shape;
+    float speed = 200.f; // pixels par seconde
 };
-
